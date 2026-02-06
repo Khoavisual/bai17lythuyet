@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính tổng đơn hàng</title>
+</head>
+<body>
+
+    <h2>Tính tổng thanh toán</h2>
+
+    
+    <input type="number" id="subtotal" placeholder="Nhập tổng đơn hàng ($)">
+
+    >
+    <button onclick="calculate()">Tính tiền</button>
+
+    
+    <p>Phí vận chuyển: $<span id="shipping"></span></p>
+    <p>Tổng thanh toán: $<span id="total"></span></p>
+
+    <script>
+        
+        function calculateTotal(subtotal) {
+            const shipping = subtotal > 50 ? 0 : 5;
+            const total = Number(subtotal) + shipping;
+            return { total, shipping };
+        }
+
+        
+        function calculate() {
+            const subtotal = document.getElementById("subtotal").value;
+            const result = calculateTotal(subtotal);
+
+            document.getElementById("shipping").textContent = result.shipping;
+            document.getElementById("total").textContent = result.total;
+        }
+    </script>
+
+</body>
+</html>

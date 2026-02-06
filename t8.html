@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bảng cửu chương</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input, button {
+            margin-top: 10px;
+            padding: 5px;
+        }
+        #table-output {
+            margin-top: 15px;
+            white-space: pre-line;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Hiển thị bảng cửu chương</h2>
+
+    <label>Nhập số:</label><br>
+    <input type="number" id="number" placeholder="Ví dụ: 7">
+    <br>
+    <button onclick="generateMultiplicationTable()">Hiển thị</button>
+
+    <div id="table-output"></div>
+
+    <script>
+        function generateMultiplicationTable() {
+            const n = document.getElementById("number").value;
+            let output = "";
+
+            if (n === "") {
+                alert("Vui lòng nhập số!");
+                return;
+            }
+
+            for (let i = 1; i <= 10; i++) {
+                output += `${n} x ${i} = ${n * i}\n`;
+            }
+
+            document.getElementById("table-output").textContent = output;
+        }
+    </script>
+
+</body>
+</html>
